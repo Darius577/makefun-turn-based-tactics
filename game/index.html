@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Tactics — a turn-based tactics game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🔥 EMBERLINE TACTICS</div>
+    <div class="topinfo"><span id="roundLabel">Round 1 / 12</span><span class="sep">·</span><span id="phaseLabel">Your turn</span></div>
+    <div class="topbtns">
+      <button id="btnMute" type="button">🔊 Sound on</button>
+      <button id="btnRestart" type="button">↻ Restart</button>
+      <button id="btnEndTurn" type="button">End Turn (E)</button>
+    </div>
+  </header>
+  <main>
+    <div id="boardWrap"><canvas id="game" width="820" height="748" aria-label="Emberline Tactics battle board"></canvas></div>
+    <aside id="side">
+      <section class="panel">
+        <h2>Objective</h2>
+        <p id="objectiveText">Defeat all ash raiders before round 12.</p>
+      </section>
+      <section class="panel">
+        <h2>Turn order</h2>
+        <ol id="turnOrder"></ol>
+      </section>
+      <section class="panel">
+        <h2>Selected unit</h2>
+        <div id="unitCard"></div>
+        <div class="cardbtns">
+          <button id="btnAbility" type="button">Use ability</button>
+          <button id="btnAttack" type="button">Attack</button>
+        </div>
+      </section>
+      <section class="panel grow">
+        <h2>Battle log</h2>
+        <div id="combatLog"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="titleScreen" class="overlay">
+  <div class="sheet">
+    <div class="kicker">A TURN-BASED TACTICS GAME</div>
+    <h1>🔥 EMBERLINE<br>TACTICS</h1>
+    <p class="story">The last ember beacon burns on the ridge, and the ash raiders have
+    come to put it out. Three wardens stand between them and the dark:
+    Bram's shield, Sable's bow, Ilya's healing light. Hold the ridge.
+    Defeat every raider before round 12.</p>
+    <div class="rules">
+      <div><strong>Click</strong> a warden to select it — blue tiles are its move, red rings are enemies in range.</div>
+      <div><strong>Click</strong> a blue tile to move. <strong>Click</strong> an enemy once to preview the shot, again to fire.</div>
+      <div><strong>Forest</strong> hides (−25% to be hit) · <strong>Hill</strong> gives +1 range and damage · <strong>Road</strong> is fast · the <strong>Beacon</strong> gives +1 damage to friends beside it.</div>
+      <div><strong>Tab</strong> cycles wardens · <strong>E</strong> ends the turn · <strong>Esc</strong> cancels · <strong>M</strong> mutes.</div>
+    </div>
+    <button id="btnStart" type="button" class="big">⚔ &nbsp;Start the battle</button>
+    <button id="btnHow" type="button" class="ghost">Meet the wardens ↓</button>
+    <div id="howPanel">
+      <p><b style="color:#e8a33d">Bram the Warden</b> — 14 HP, melee, 5 dmg. Ability <b>Bulwark</b>: the next hit against him is halved.</p>
+      <p><b style="color:#58c98a">Sable the Ranger</b> — 9 HP, range 3, 3 dmg. Ability <b>Longshot</b>: next shot +2 dmg, +1 range, ignores forest cover.</p>
+      <p><b style="color:#6fb7ff">Ilya the Sparkkeeper</b> — 9 HP, range 2, 2 dmg. Ability <b>Mend</b>: heal an adjacent ally for 5 HP.</p>
+      <p><b style="color:#d95f4b">Ash Raider</b> — 9 HP, melee, 3 dmg. &nbsp;<b style="color:#c98ad9">Cinder Thrower</b> — 7 HP, range 3, 2 dmg.</p>
+    </div>
+  </div>
+</div>
+
+<div id="endScreen" class="overlay hidden">
+  <div class="sheet">
+    <h1 id="endTitle">🏆 VICTORY</h1>
+    <p id="endReason" class="story"></p>
+    <p id="endStats" class="stats"></p>
+    <button id="btnPlayAgain" type="button" class="big">↻ &nbsp;Play again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
